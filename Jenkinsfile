@@ -1,0 +1,36 @@
+pipeline{
+  agent any
+    environment{
+      REGISTRY="localshost:5000"
+      IMAGE_NAME="abh-app"
+    }
+  stages{
+    stage('1.Chcekout Code'){
+      steps{
+        checkout scm
+      }
+    }
+    stage('2.Application Build and Test'){
+      steps{
+        bat 'python app.py'
+      }
+    }
+    stage('3.Build and Tag Docker Image'){
+      steps{
+        bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
+      }
+    }
+    stage('4.Push Image to Registry'){
+      steps{
+        bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+      }
+    }
+  }
+  post{
+    success{
+      echo 'executed successfully! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is already available locally and in the registry'
+    }
+  }
+}
+
+        
