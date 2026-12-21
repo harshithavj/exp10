@@ -22,7 +22,7 @@ pipeline{
     }
     stage('4.Push Image to Registry'){
       steps{
-        bat """ "C:/Program Files/Docker/Docker/resources/bin/docker.exe" push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"""
+        bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} "
       }
     }
   }
