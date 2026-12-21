@@ -1,11 +1,11 @@
 pipeline{
   agent any
     environment{
-      REGISTRY="localshost:5000"
+      REGISTRY="localhost:5000"
       IMAGE_NAME="abh-app"
     }
   stages{
-    stage('1.Chcekout Code'){
+    stage('1.Checkout Code'){
       steps{
         checkout scm
       }
